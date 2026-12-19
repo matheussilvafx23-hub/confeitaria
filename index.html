@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cakes da Joi</title>
 <meta name="claude:search" content="Cardápio digital de uma confeitaria, para pedir pelo celular. O cliente navega por categorias, busca produtos com fotos reais, escolhe sabores e quantidades, monta o carrinho e envia o pedido pronto pelo WhatsApp, com entrega ou retirada. Visual rosa, marrom e branco com fotos de guirlanda de brownie, panetone, bolos e pãezinhos. Parecido com um cardápio de delivery.">
+<meta name="theme-color" content="#3a1d16">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cakes da Joi">
+<meta property="og:title" content="Cakes da Joi · bolos e doces">
+<meta property="og:description" content="Veja o cardápio, monte seu pedido e envie direto pelo WhatsApp.">
+<meta property="og:image" content="https://matheussilvafx23-hub.github.io/confeitaria/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://matheussilvafx23-hub.github.io/confeitaria/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://matheussilvafx23-hub.github.io/confeitaria/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -41,28 +55,32 @@ h1,h2,h3{margin:0;line-height:1.1}
 .info{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-top:-40px;position:relative;padding:16px;display:grid;gap:12px;box-shadow:0 10px 30px #3a1d1622}
 .info ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info li{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.notice{margin:0;border-radius:14px;padding:12px 14px;font-weight:700;background:#ff4f871a;color:var(--ink);border:1px solid #ff4f8755}
+.notice.closed{background:var(--green);color:#fff;border-color:var(--green)}
 .info .zap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:15px;color:var(--mute)}
 </style>
 <header class="hero">
   <div class="wrap">
     <div>
-      <h1>Cakes da Joi<em>bolos e doces</em></h1>
-      <p>Especial de Natal, bolos e pãezinhos feitos por encomenda. Monte seu pedido e mande direto no WhatsApp.</p>
+      <h1><span id="hName">Cakes da Joi</span><em id="hTag">bolos e doces</em></h1>
+      <p id="hText">Especial de Natal, bolos e pãezinhos feitos por encomenda. Monte seu pedido e mande direto no WhatsApp.</p>
       <a class="wa" data-wa href="https://wa.me/5571987507429" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quero fazer um pedido</a>
     </div>
-    <div class="photo"><img src="img/guirlanda.jpg" alt="Guirlanda de brownie com morangos, brigadeiros e laço vermelho"></div>
+    <div class="photo"><img id="hImg" src="img/guirlanda.jpg" alt="Foto de destaque da confeitaria"></div>
   </div>
 </header>
 
 <div class="wrap">
   <section class="info" aria-label="Como funciona">
+    <p class="notice closed" id="closed" hidden>No momento não estamos recebendo pedidos pelo site. Chame no WhatsApp para saber quando voltamos.</p>
+    <p class="notice" id="notice" hidden></p>
     <ul>
       <li>Entrega ou retirada</li>
       <li>Agende a data do seu pedido</li>
       <li>Pedido pelo WhatsApp</li>
     </ul>
     <div class="zap">
-      <span>WhatsApp: (71) 98750-7429</span>
+      <span>WhatsApp: <span id="zapNum">(71) 98750-7429</span></span>
       <a class="wa" data-wa href="https://wa.me/5571987507429" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
   </section>
@@ -100,18 +118,21 @@ main h2{font:800 23px/1.1 Nunito,sans-serif;color:var(--green);margin-bottom:12p
 .price small{font-weight:700;color:var(--mute);font-size:13px;display:block}
 .thumb{border-radius:14px;aspect-ratio:1;overflow:hidden;background:var(--soft)}
 .thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.none{display:grid;place-items:center;color:var(--red);font:400 40px Pacifico,cursive;background:#ffe3ea}
+.line>span:first-child{grid-row:1/span 2;width:56px;height:56px;border-radius:12px;background:#ffe3ea}
+.loading{padding:40px 0;text-align:center;color:var(--mute);font-weight:700}
 .empty{color:var(--mute);padding:30px 0;text-align:center}
 .note{font-size:13px;color:var(--mute);margin:6px 0 0}
 </style>
-<main class="wrap" id="menu"></main>
+<main class="wrap" id="menu"><p class="loading">Carregando o cardápio…</p></main>
 
 <style>
 footer{text-align:center;color:var(--mute);font-size:14px;padding:32px 16px;display:grid;gap:10px;justify-items:center}
 footer b{font:400 26px Pacifico,cursive;color:var(--ink)}
 </style>
 <footer>
-  <b>Cakes da Joi</b>
-  <span>Pedidos pelo WhatsApp (71) 98750-7429</span>
+  <b id="fName">Cakes da Joi</b>
+  <span>Pedidos pelo WhatsApp <span id="fZap">(71) 98750-7429</span></span>
   <a class="wa" data-wa href="https://wa.me/5571987507429" target="_blank" rel="noopener">Quero fazer um pedido</a>
 </footer>
 
@@ -151,7 +172,7 @@ textarea{resize:vertical;min-height:80px}
 .qty span{min-width:28px;text-align:center;font-weight:800}
 .go{flex:1;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:16px;min-height:50px;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none}
 .go.zap{background:#1fa855}
-.go[aria-disabled=true]{opacity:.45}
+.go[aria-disabled=true],.go:disabled{opacity:.45}
 .err{color:var(--red);font-weight:700;font-size:14px;margin:0}
 </style>
 <div class="sheet" id="itemSheet" hidden role="dialog" aria-modal="true" aria-labelledby="itTitle">
@@ -216,11 +237,7 @@ textarea{resize:vertical;min-height:80px}
         </label>
       </div>
       <label class="f" for="cPay">Forma de pagamento
-        <select id="cPay">
-          <option>Pix</option>
-          <option>Cartão</option>
-          <option>Dinheiro</option>
-        </select>
+        <select id="cPay"></select>
       </label>
       <p class="note">A taxa de entrega e a confirmação da data são combinadas com a Joi pelo WhatsApp.</p>
       <p class="err" id="ctErr" hidden></p>
@@ -231,44 +248,124 @@ textarea{resize:vertical;min-height:80px}
   </div>
 </div>
 
+<script src="config.js"></script>
 <script>
 {
-const PHONE = '5571987507429';
-const HELLO = 'Olá, Cakes da Joi! Quero fazer um pedido.';
-const CATS = [
-  {id:'natal', name:'Especial de Natal'},
-  {id:'bolos', name:'Bolos'},
-  {id:'paes', name:'Pãezinhos'}
-];
-const ITEMS = [
-  {id:'guirlanda', cat:'natal', name:'Guirlanda de brownie', size:'25 cm', price:180, img:['guirlanda.jpg'],
-   desc:'25 cm de brownie acompanhado de recheio de ninho, morango, brigadeiro de ninho com Nutella e brigadeiro gourmet.'},
-  {id:'mini', cat:'natal', name:'Mini guirlanda', size:'10 cm', price:25, img:['mini.jpg'],
-   desc:'10 cm de brownie com creme de ninho. Ideal para presentear.'},
-  {id:'panetone', cat:'natal', name:'Panetone recheado', price:75, img:['panetone-1.jpg','panetone-2.jpg'],
-   desc:'Panetone com gotas de chocolate, recheado no sabor que você escolher.',
-   opt:{t:'Sabor', list:['Ninho com Nutella','Casadinho','Especial (casadinho com Nutella)']}},
-  {id:'vulcao', cat:'bolos', name:'Bolo vulcão red velvet', price:65, img:['vulcao.jpg'],
-   desc:'Massa red velvet com recheio de ninho, brigadeiros e morangos frescos.'},
-  {id:'personalizado', cat:'bolos', name:'Bolo personalizado', price:null, img:['personalizado-1.jpg','personalizado-2.jpg'],
-   desc:'Para confraternizações, Natal e Réveillon. O valor depende do tamanho: conte nas observações o tema, o tamanho e a data, e a Joi te passa o orçamento.'},
-  {id:'pao', cat:'paes', name:'Pãozinho delícia', size:'20 unidades', price:40, from:true, img:['pao-1.jpg','pao-2.jpg'],
-   desc:'Caixa com 20 pãezinhos recheados no sabor que você escolher.',
-   opt:{t:'Sabor', list:['Tradicional recheado','Parmesão recheado','Cuia recheado']}}
-];
+const DEFAULT = {
+  store: {name:'Cakes da Joi', tagline:'bolos e doces', text:'Especial de Natal, bolos e pãezinhos feitos por encomenda. Monte seu pedido e mande direto no WhatsApp.', cover:'img/guirlanda.jpg', phone:'5571987507429', notice:'', open:true, payments:['Pix','Cartão','Dinheiro']},
+  items: [
+    {cat:'Especial de Natal', name:'Guirlanda de brownie', size:'25 cm', price:180, img:['img/guirlanda.jpg'], desc:'25 cm de brownie acompanhado de recheio de ninho, morango, brigadeiro de ninho com Nutella e brigadeiro gourmet.'},
+    {cat:'Especial de Natal', name:'Mini guirlanda', size:'10 cm', price:25, img:['img/mini.jpg'], desc:'10 cm de brownie com creme de ninho. Ideal para presentear.'},
+    {cat:'Especial de Natal', name:'Panetone recheado', price:75, img:['img/panetone-1.jpg','img/panetone-2.jpg'], desc:'Panetone com gotas de chocolate, recheado no sabor que você escolher.', opt:{t:'Sabor', list:['Ninho com Nutella','Casadinho','Especial (casadinho com Nutella)']}},
+    {cat:'Bolos', name:'Bolo vulcão red velvet', price:65, img:['img/vulcao.jpg'], desc:'Massa red velvet com recheio de ninho, brigadeiros e morangos frescos.'},
+    {cat:'Bolos', name:'Bolo personalizado', price:null, img:['img/personalizado-1.jpg','img/personalizado-2.jpg'], desc:'Para confraternizações, Natal e Réveillon. O valor depende do tamanho: conte nas observações o tema, o tamanho e a data, e a Joi te passa o orçamento.'},
+    {cat:'Pãezinhos', name:'Pãozinho delícia', size:'20 unidades', price:40, from:true, img:['img/pao-1.jpg','img/pao-2.jpg'], desc:'Caixa com 20 pãezinhos recheados no sabor que você escolher.', opt:{t:'Sabor', list:['Tradicional recheado','Parmesão recheado','Cuia recheado']}}
+  ]
+};
 
 const $ = id => document.getElementById(id);
 const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const wa = text => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+let STORE = DEFAULT.store, ITEMS = [], CATS = [];
+let cart = [], cur = null, qn = 1, cat = 'all';
+
+// ---------- leitura da planilha
+function parseCSV(text){
+  const rows = []; let row = [], f = '', q = false;
+  for(let i = 0; i < text.length; i++){
+    const c = text[i];
+    if(q){ if(c === '"'){ if(text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if(c === '"') q = true;
+    else if(c === ','){ row.push(f); f = ''; }
+    else if(c === '\n'){ row.push(f); rows.push(row); row = []; f = ''; }
+    else if(c !== '\r') f += c;
+  }
+  if(f || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+async function sheet(name){
+  const id = (window.CAKES_CONFIG || {}).sheetId;
+  const url = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}&t=${Date.now()}`;
+  const r = await fetch(url, {cache:'no-store'});
+  if(!r.ok) throw new Error('planilha ' + r.status);
+  const t = await r.text();
+  if(/^\s*</.test(t)) throw new Error('planilha não está pública');
+  return parseCSV(t).slice(1);
+}
+const yes = v => /^(true|verdadeiro|sim|s|x|1)$/i.test(String(v).trim());
+function money(v){
+  let s = String(v || '').replace(/[^\d,.\-]/g, '');
+  if(!s) return null;
+  if(s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  const n = parseFloat(s);
+  return isFinite(n) && n > 0 ? n : null;
+}
+function photo(u){
+  u = String(u || '').trim();
+  if(!u) return '';
+  const m = /google\./.test(u) && (u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/));
+  if(m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200`;
+  return /^https?:\/\//.test(u) ? u : '';
+}
+function phoneDigits(p){
+  let d = String(p || '').replace(/\D/g, '');
+  if(d.length === 10 || d.length === 11) d = '55' + d;
+  return d;
+}
+async function loadSheet(){
+  const [prod, loja] = await Promise.all([sheet('Produtos'), sheet('Loja')]);
+  const kv = {};
+  loja.forEach(r => { if(r[0]) kv[norm(r[0]).split(' (')[0].trim()] = (r[1] || '').trim(); });
+  const list = s => String(s || '').split(';').map(x => x.trim()).filter(Boolean);
+  STORE = {
+    name: kv['nome da loja'] || DEFAULT.store.name,
+    tagline: kv['subtitulo'] ?? DEFAULT.store.tagline,
+    text: kv['texto da capa'] || DEFAULT.store.text,
+    cover: photo(kv['foto da capa']) || DEFAULT.store.cover,
+    phone: phoneDigits(kv['whatsapp']) || DEFAULT.store.phone,
+    notice: kv['aviso do dia'] || '',
+    open: kv['recebendo pedidos'] === undefined ? true : !/^n/i.test(norm(kv['recebendo pedidos'])),
+    payments: list(kv['formas de pagamento']).length ? list(kv['formas de pagamento']) : DEFAULT.store.payments
+  };
+  return prod.filter(r => yes(r[0]) && (r[2] || '').trim()).map(r => {
+    const opts = list(r[7]);
+    return {cat:(r[1] || 'Outros').trim(), name:r[2].trim(), desc:(r[3] || '').trim(), size:(r[4] || '').trim(),
+      price:money(r[5]), from:yes(r[6]), img:[r[8], r[9], r[10]].map(photo).filter(Boolean),
+      opt: opts.length ? {t:'Sabor', list:opts} : null};
+  });
+}
+
+function setData(items){
+  const seen = {};
+  ITEMS = items.map(i => { let id = slug(i.name) || 'item'; while(seen[id]) id += '-2'; seen[id] = 1; return Object.assign({id, catId:slug(i.cat)}, i); });
+  CATS = [];
+  ITEMS.forEach(i => { if(!CATS.some(c => c.id === i.catId)) CATS.push({id:i.catId, name:i.cat}); });
+}
+
+// ---------- telas
 const find = id => ITEMS.find(x => x.id === id);
+const wa = text => 'https://wa.me/' + STORE.phone + '?text=' + encodeURIComponent(text);
+const hello = () => `Olá, ${STORE.name}! Quero fazer um pedido.`;
+const fmtPhone = d => { const n = d.replace(/^55/, ''); return n.length === 11 ? `(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}` : n.length === 10 ? `(${n.slice(0,2)}) ${n.slice(2,6)}-${n.slice(6)}` : '+' + d; };
+const thumb = (i, cls) => i.img.length ? `<img src="${esc(i.img[0])}" alt="${esc(i.name)}" loading="lazy">` : `<span aria-hidden="true">${esc(STORE.name.charAt(0))}</span>`;
 
-document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(HELLO));
-
-let cart = [];
-try { cart = JSON.parse(localStorage.getItem('joi-cart') || '[]').filter(l => find(l.id)); } catch(e) { cart = []; }
-const save = () => { try { localStorage.setItem('joi-cart', JSON.stringify(cart)); } catch(e) {} };
-let cur = null, qn = 1, cat = 'all';
+function renderStore(){
+  $('hName').textContent = STORE.name;
+  $('hTag').textContent = STORE.tagline;
+  $('hTag').hidden = !STORE.tagline;
+  $('hText').textContent = STORE.text;
+  $('hImg').src = STORE.cover;
+  $('fName').textContent = STORE.name;
+  $('zapNum').textContent = $('fZap').textContent = fmtPhone(STORE.phone);
+  $('notice').textContent = STORE.notice; $('notice').hidden = !STORE.notice;
+  $('closed').hidden = STORE.open;
+  $('cPay').innerHTML = STORE.payments.map(p => `<option>${esc(p)}</option>`).join('');
+  document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(hello()));
+  document.title = STORE.name;
+}
 
 function priceHtml(i){
   if(i.price == null) return '<span class="price"><small>sob consulta</small>Consulte o valor</span>';
@@ -276,32 +373,32 @@ function priceHtml(i){
 }
 
 function renderChips(){
-  $('chips').innerHTML = [{id:'all',name:'Tudo'}, ...CATS].map(c => `<button type="button" data-cat="${c.id}" class="${c.id===cat?'on':''}">${c.name}</button>`).join('');
+  $('chips').innerHTML = [{id:'all',name:'Tudo'}, ...CATS].map(c => `<button type="button" data-cat="${c.id}" class="${c.id===cat?'on':''}">${esc(c.name)}</button>`).join('');
 }
 
 function renderMenu(){
-  const q = $('q').value.trim();
-  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const nq = norm(q);
+  const q = $('q').value.trim(), nq = norm(q);
+  if(!ITEMS.length){ $('menu').innerHTML = `<p class="empty">Nenhum produto disponível no momento. Chame no WhatsApp para encomendar.</p>`; return; }
   const html = CATS.filter(c => cat==='all' || c.id===cat).map(c => {
-    const list = ITEMS.filter(i => i.cat===c.id && (!nq || norm(i.name+' '+i.desc+' '+(i.opt?i.opt.list.join(' '):'')).includes(nq)));
+    const list = ITEMS.filter(i => i.catId===c.id && (!nq || norm(i.name+' '+i.desc+' '+(i.opt?i.opt.list.join(' '):'')).includes(nq)));
     if(!list.length) return '';
-    return `<section id="cat-${c.id}"><h2>${c.name}</h2>${list.map(i => `
+    return `<section id="cat-${c.id}"><h2>${esc(c.name)}</h2>${list.map(i => `
       <button type="button" class="item" data-id="${i.id}">
-        <div><h3>${i.name}</h3>${i.size?`<div class="size">${i.size}</div>`:''}<p>${i.desc}</p>${priceHtml(i)}</div>
-        <div class="thumb"><img src="img/${i.img[0]}" alt="${i.name}" loading="lazy"></div>
+        <div><h3>${esc(i.name)}</h3>${i.size?`<div class="size">${esc(i.size)}</div>`:''}<p>${esc(i.desc)}</p>${priceHtml(i)}</div>
+        <div class="thumb${i.img.length?'':' none'}">${thumb(i)}</div>
       </button>`).join('')}</section>`;
   }).join('');
   $('menu').innerHTML = html || `<p class="empty">Nada encontrado para “${esc(q)}”.</p>`;
 }
 
-const lineTotal = l => { const i = find(l.id); return i.price==null ? 0 : i.price*l.qty; };
+const lineTotal = l => { const i = find(l.id); return !i || i.price==null ? 0 : i.price*l.qty; };
 const total = () => cart.reduce((s,l)=>s+lineTotal(l),0);
 const hasQuote = () => cart.some(l => find(l.id).price==null);
+const save = () => { try { localStorage.setItem('joi-cart', JSON.stringify(cart)); } catch(e) {} };
 
 function renderBar(){
   const n = cart.reduce((s,l)=>s+l.qty,0);
-  $('cartbar').hidden = !n;
+  $('cartbar').hidden = !n || !STORE.open;
   $('cartN').textContent = n;
   $('cartT').textContent = brl(total());
 }
@@ -310,12 +407,14 @@ function openItem(id){
   cur = find(id); qn = 1;
   $('itTitle').textContent = cur.name;
   $('itGal').className = 'gal' + (cur.img.length > 1 ? ' two' : '');
-  $('itGal').innerHTML = cur.img.map((f,k) => `<img src="img/${f}" alt="${cur.name}, foto ${k+1}">`).join('');
-  $('itDesc').textContent = cur.desc;
-  $('itOpts').innerHTML = cur.opt ? `<fieldset><legend>${cur.opt.t}<small>Obrigatório</small></legend>${cur.opt.list.map((o,k)=>`<label class="opt"><input type="radio" name="opt" id="opt${k}" value="${esc(o)}"> ${o}</label>`).join('')}</fieldset>` : '';
+  $('itGal').hidden = !cur.img.length;
+  $('itGal').innerHTML = cur.img.map((f,k) => `<img src="${esc(f)}" alt="${esc(cur.name)}, foto ${k+1}">`).join('');
+  $('itDesc').textContent = cur.desc + (cur.size && !cur.desc.includes(cur.size) ? ` (${cur.size})` : '');
+  $('itOpts').innerHTML = cur.opt ? `<fieldset><legend>${esc(cur.opt.t)}<small>Obrigatório</small></legend>${cur.opt.list.map((o,k)=>`<label class="opt"><input type="radio" name="opt" id="opt${k}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</fieldset>` : '';
   $('itObs').value = '';
   $('itErr').hidden = true;
-  $('itAdd').firstElementChild.textContent = cur.price==null ? 'Pedir orçamento' : 'Adicionar';
+  $('itAdd').disabled = !STORE.open;
+  $('itAdd').firstElementChild.textContent = !STORE.open ? 'Pedidos pausados' : cur.price==null ? 'Pedir orçamento' : 'Adicionar';
   updItem();
   show('itemSheet');
 }
@@ -325,6 +424,7 @@ function updItem(){
 }
 
 function addItem(){
+  if(!STORE.open) return;
   const sel = document.querySelector('#itOpts input:checked');
   if(cur.opt && !sel){ $('itErr').hidden = false; return; }
   const opt = sel ? sel.value : '', obs = $('itObs').value.trim();
@@ -337,7 +437,7 @@ function renderCart(){
   if(!cart.length){ hide('cartSheet'); return; }
   $('lines').innerHTML = cart.map((l,k) => {
     const i = find(l.id);
-    return `<div class="line"><img src="img/${i.img[0]}" alt=""><b>${i.name}</b>
+    return `<div class="line">${i.img.length ? `<img src="${esc(i.img[0])}" alt="">` : '<span></span>'}<b>${esc(i.name)}</b>
       <div class="qty"><button type="button" data-dec="${k}" aria-label="Menos">−</button><span>${l.qty}</span><button type="button" data-inc="${k}" aria-label="Mais">+</button></div>
       <small>${[l.opt ? esc(l.opt) : '', l.obs ? 'Obs.: ' + esc(l.obs) : '', i.price==null ? 'valor a combinar' : brl(lineTotal(l))].filter(Boolean).join(' · ')}</small></div>`;
   }).join('');
@@ -348,13 +448,13 @@ function renderCart(){
 
 function message(){
   const mode = $('mPick').checked ? 'Retirada' : 'Entrega';
-  const out = ['Olá, Cakes da Joi! Quero fazer um pedido:', ''];
+  const out = [`Olá, ${STORE.name}! Quero fazer um pedido:`, ''];
   cart.forEach(l => {
     const i = find(l.id);
-    out.push(`• ${l.qty}x ${i.name}${l.opt ? ' (' + l.opt + ')' : ''} — ${i.price==null ? 'valor a combinar' : brl(lineTotal(l))}`);
+    out.push(`• ${l.qty}x ${i.name}${l.opt ? ' (' + l.opt + ')' : ''} — ${i.price==null ? 'valor a combinar' : (i.from ? 'a partir de ' : '') + brl(lineTotal(l))}`);
     if(l.obs) out.push(`   Obs.: ${l.obs}`);
   });
-  out.push('', `Total: ${brl(total())}${hasQuote() ? ' + bolo personalizado a combinar' : ''}`);
+  out.push('', `Total: ${brl(total())}${hasQuote() ? ' + itens a combinar' : ''}`);
   out.push(`Nome: ${$('cName').value.trim()}`);
   out.push(mode === 'Entrega' ? `Entrega: ${$('cAddr').value.trim()}` : 'Retirada');
   const d = $('cDate').value, t = $('cTime').value;
@@ -364,6 +464,7 @@ function message(){
 }
 
 function problem(){
+  if(!STORE.open) return 'No momento não estamos recebendo pedidos pelo site.';
   if(!$('cName').value.trim()) return 'Escreva seu nome para enviar o pedido.';
   if($('mDel').checked && !$('cAddr').value.trim()) return 'Escreva o endereço de entrega.';
   return '';
@@ -371,9 +472,8 @@ function problem(){
 
 function updSend(){
   $('addrWrap').hidden = $('mPick').checked;
-  const p = problem();
   $('send').href = wa(message());
-  $('send').setAttribute('aria-disabled', p ? 'true' : 'false');
+  $('send').setAttribute('aria-disabled', problem() ? 'true' : 'false');
 }
 
 let lastFocus = null;
@@ -406,9 +506,24 @@ document.querySelectorAll('.sheet').forEach(s => {
   s.addEventListener('click', e => { if(e.target===s || e.target.closest('[data-close]')) hide(s.id); });
 });
 addEventListener('keydown', e => { if(e.key==='Escape') ['itemSheet','cartSheet'].forEach(id => { if(!$(id).hidden) hide(id); }); });
-addEventListener('claude:export', e => e.detail.setRows('#menu', ITEMS.map(i => ({Produto:i.name, Categoria:CATS.find(c=>c.id===i.cat).name, Tamanho:i.size||'', Preço:i.price==null?'Consulte':(i.from?'a partir de ':'')+brl(i.price), Sabores:i.opt?i.opt.list.join(', '):'', Descrição:i.desc}))));
+addEventListener('claude:export', e => e.detail.setRows('#menu', ITEMS.map(i => ({Produto:i.name, Categoria:i.cat, Tamanho:i.size||'', Preço:i.price==null?'Consulte':(i.from?'a partir de ':'')+brl(i.price), Sabores:i.opt?i.opt.list.join(', '):'', Descrição:i.desc}))));
 
-renderChips(); renderMenu(); renderBar();
+function start(items){
+  setData(items);
+  try { cart = JSON.parse(localStorage.getItem('joi-cart') || '[]').filter(l => find(l.id) && l.qty > 0); } catch(e) { cart = []; }
+  renderStore(); renderChips(); renderMenu(); renderBar();
+}
+
+renderStore();
+if((window.CAKES_CONFIG || {}).sheetId){
+  loadSheet().then(start).catch(err => {
+    console.error(err);
+    renderStore();
+    $('menu').innerHTML = `<p class="empty">Não foi possível carregar o cardápio agora. Recarregue a página ou chame no WhatsApp.</p>`;
+  });
+} else {
+  start(DEFAULT.items);
+}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
